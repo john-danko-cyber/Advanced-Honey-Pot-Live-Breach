@@ -6,7 +6,7 @@ Status: in progress. Setup is done and the computer is exposed. As of the aftern
 
 ## Summary
 
-I built a Windows virtual machine (VM) called `CORP-FH07-HG756`. My first VM was deleted automatically, so I rebuilt it under this name. I installed MySQL on it and loaded a sample company database.
+I built a Windows virtual machine (VM) called `CORP-FH07-HG756`. I installed MySQL on it and loaded a sample company database.
 
 Next, I connected the VM to Microsoft Defender and sent the MySQL logs to a shared log workspace. Before opening anything up, I created two alert rules. One looks for a successful login to the VM. The other looks for a successful login to MySQL.
 
@@ -28,97 +28,95 @@ I did this project myself, following the Cyber Range project steps. I set up the
 
 ### Phase 1 and 2: Build the VM and MySQL
 
-Screenshots 01 to 06 are from my first VM, `CORP-PA01-HF233`, which was deleted automatically. I rebuilt the setup as `CORP-FH07-HG756`.
+This is the overview page in Azure for my VM, CORP-FH07-HG756. It shows the VM running Windows 11 Pro, along with its public IP address, 20.65.90.149, and its private IP address, 10.3.0.4.
 
-The first VM in Azure:
+![VM overview](screenshots/phase1-01-vm-overview-corp-fh07-hg756.png)
 
-![Original VM overview](screenshots/phase1-01-original-vm-overview-corp-pa01-hf233.png)
+I ran a query in Microsoft Defender's Advanced hunting to check that the VM was reporting in. The results show it as a Windows 11 device, which means Defender was collecting information from it.
 
-The VM showing up in Defender:
+![Defender device info](screenshots/phase1-02-defender-deviceinfo.png)
 
-![Defender device info](screenshots/phase1-02-defender-deviceinfo-original-vm.png)
+This is another Advanced hunting query, this time looking at programs started on the VM. It found 192 events, and each row shows a program that was started, such as svchost.exe or Microsoft Edge. This shows Defender was recording program activity on the VM.
 
-Program activity from the VM being recorded in Defender:
+![Defender process events](screenshots/phase1-03-defender-process-events.png)
 
-![Defender process events](screenshots/phase1-03-defender-process-events-original-vm.png)
+I'm connected to the VM, and MySQL Workbench is open. I ran a query on the address table in the sakila sample database, and it returned 603 rows. This shows MySQL was installed and working.
 
-MySQL running in MySQL Workbench:
+![MySQL working](screenshots/phase2-04-mysql-workbench.png)
 
-![MySQL working](screenshots/phase2-04-mysql-workbench-original-vm.png)
+Here I'm looking at the sample company data I loaded into MySQL. I ran a query on the credentials table in the cr_corp_01 database, and it returned 1,000 rows of sample records. The list of tables on the left shows the rest of the sample data.
 
-The sample company data loaded into MySQL:
+![MySQL dummy data](screenshots/phase2-05-mysql-dummy-data.png)
 
-![MySQL dummy data](screenshots/phase2-05-mysql-dummy-data-original-vm.png)
+This is the MySQL general log from the VM, opened as a text file. Each line is a connection or a query, with the time it happened and the user who did it. This log is what I later sent to the shared workspace.
 
-The MySQL log recording connections and queries:
-
-![MySQL general log](screenshots/phase2-06-mysql-general-log-original-vm.png)
+![MySQL general log](screenshots/phase2-06-mysql-general-log.png)
 
 ### Phase 3: Send the MySQL logs to the workspace
 
-The rule that collects the MySQL log file:
+This is where I set up the data collection rule in Azure. I pointed it at the MySQL general log file on the VM and chose MySQLAudit_CL as the table where the entries would be saved. This rule tells Azure which log file to collect.
 
 ![Data collection rule](screenshots/phase3-07-data-collection-rule-mysql-log.png)
 
-The Azure Monitor Agent installed on `CORP-FH07-HG756`:
+This is the Extensions page for CORP-FH07-HG756 in Azure. It shows the Azure Monitor Agent installed, with the status "Provisioning succeeded." This agent is what sends the VM's logs to the workspace.
 
 ![Azure Monitor Agent](screenshots/phase3-08-azure-monitor-agent-installed.png)
 
-MySQL logs from `CORP-FH07-HG756` arriving in the workspace:
+I ran a query on the MySQLAudit_CL table in Advanced hunting, looking for entries from CORP-FH07-HG756. It returned 20 items, and each row points to corp-fh07-hg756. This shows the MySQL logs from the VM were arriving in the workspace.
 
 ![MySQL log ingestion](screenshots/phase3-09-mysql-logs-arriving-in-workspace.png)
 
 ### Phase 4: Set up the alerts
 
-The alert rule for successful logins to the VM, `Cyber-Defense-Final-CORP-FH07-HG756`:
+This is the review page for my first alert rule, Cyber-Defense-Final-CORP-FH07-HG756, right before I saved it. The rule watches for a successful login to the VM by the administrator or guest account, and it runs every 10 minutes. Its severity is Medium and its status is Enabled.
 
 ![VM logon rule](screenshots/phase4-10-vm-logon-alert-rule.png)
 
-That rule enabled:
+This is the list of alert rules in Microsoft Defender. Cyber-Defense-Final-CORP-FH07-HG756 is at the top of the list, and its status is Enabled. This confirms the VM login alert was turned on.
 
 ![VM logon rule enabled](screenshots/phase4-10b-vm-logon-alert-rule-enabled.png)
 
-The alert rule for successful MySQL logins, `Cyber-Defense-Final-MySQL`:
+This is the review page for my second alert rule, Cyber-Defense-Final-MySQL, right before I saved it. The rule looks for a successful login to MySQL, and it runs every 10 minutes. Its severity is Medium and its status is Enabled.
 
 ![MySQL login rule](screenshots/phase4-11-mysql-login-alert-rule.png)
 
-Both rules enabled:
+This is the alert rules list again, after I added the MySQL rule. Cyber-Defense-Final-MySQL and Cyber-Defense-Final-CORP-FH07-HG756 are both near the top, and both show Enabled. So both alert rules were on before I exposed the VM.
 
 ![Both rules enabled](screenshots/phase4-12-both-alert-rules-enabled.png)
 
 ### Phase 5: Weaken and expose the VM
 
-The weak Windows accounts turned on:
+This is Computer Management on CORP-FH07-HG756, open to the list of local users. It shows accounts like Administrator, Guest, jamac0n, and liamastin. These are the weak Windows accounts I turned on to make the VM easier to attack.
 
 ![Weak accounts](screenshots/phase5-13-weak-windows-accounts.png)
 
-Remote root logins allowed on MySQL:
+This is MySQL Workbench on CORP-FH07-HG756. I ran commands to create a root user that can connect from any computer and give it full access, and the output at the bottom shows each command finished without errors. This is how I allowed remote root logins to MySQL.
 
 ![MySQL remote root](screenshots/phase5-14-mysql-remote-root-login-enabled.png)
 
-A snapshot of the VM taken before exposure, at 7:12 PM ET on December 21:
+This is the Defender device page for corp-fh07-hg756, with the Action center open on the right. It shows an investigation package submitted for the Pre-Breach Lab on December 21, 2026 at 7:12:37 PM, and the package is available. This is the snapshot I took before exposing the VM, so I can compare it later.
 
 ![Baseline investigation package](screenshots/phase5-15-baseline-investigation-package.png)
 
-The Windows firewall turned off:
+This is Windows Defender Firewall on CORP-FH07-HG756. The Domain, Private, and Public profiles all say the firewall is off. Turning it off was one of the steps to make the VM easier to reach.
 
 ![Firewall off](screenshots/phase5-16a-windows-firewall-off.png)
 
-All inbound traffic allowed, which put the VM on the open internet:
+This is the Network settings page for CORP-FH07-HG756 in Azure. The top inbound rule is called DANGER-Allow-All-Inbound, and it allows any traffic from any source. This rule is what opened the VM to the internet.
 
 ![NSG allow all inbound](screenshots/phase5-16b-nsg-allow-all-inbound.png)
 
 ### Phase 6: Watch for the breach (in progress)
 
-Checking the MySQL logs on December 22:
+This is a check of the MySQL logs in Advanced hunting. The results show 75 entries, and the ones on screen are connections and queries from root on the VM itself. I was going through the MySQL logs to see what had been recorded.
 
 ![MySQL check](screenshots/phase6-17-mysql-log-check-dec22.png)
 
-No MySQL queries since the VM went live:
+This query looks for MySQL queries on CORP-FH07-HG756 after the VM went live at 7:42 PM ET on December 21. The result says "No results found in the specified time frame," and the count is 0. So no MySQL queries were run after the VM was exposed.
 
 ![No MySQL queries](screenshots/phase6-18-no-mysql-queries-after-exposure.png)
 
-MySQL starting back up at 2:20 PM ET on December 22:
+This query lists all MySQL log entries for CORP-FH07-HG756 after the VM went live, and it returned 26 items. The newest entries, from 2:20 PM on December 22, are MySQL starting back up. They are startup messages, not queries run by an attacker.
 
 ![MySQL restart](screenshots/phase6-19-mysql-restart-entries-dec22.png)
 
