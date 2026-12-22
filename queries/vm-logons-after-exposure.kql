@@ -1,0 +1,11 @@
+// Virtual Machine Logons: administrator and guest logons after exposure
+// Device: corp-fh07-hg756
+// Exposure time: 2026-12-22T00:42:00Z (7:42 PM ET, Dec 21, 2026)
+let MyDevice = "corp-fh07-hg756";
+let ServerVulnerableDateTime = todatetime("2026-12-22T00:42:00Z");
+DeviceLogonEvents
+| where TimeGenerated > ServerVulnerableDateTime
+| where DeviceName =~ MyDevice
+| where AccountName in~ ("administrator", "guest")
+| project TimeGenerated, RemoteIP, AccountName, DeviceName, ActionType, LogonType
+| order by TimeGenerated desc

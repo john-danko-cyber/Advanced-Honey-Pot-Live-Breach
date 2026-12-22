@@ -1,0 +1,15 @@
+// Filtering Queries: MySQL queries run after exposure
+// Device: corp-fh07-hg756
+// Exposure time: 2026-12-22T00:42:00Z (7:42 PM ET, Dec 21, 2026)
+let MyDevice = "corp-fh07-hg756";
+let ServerVulnerableDateTime = todatetime("2026-12-22T00:42:00Z");
+MySQLAudit_CL
+| where TimeGenerated > ServerVulnerableDateTime
+| where RawData has "Query"
+| extend RawData = replace_string(RawData, "\t", " ")
+| extend DeviceName = tostring(split(_ResourceId, "/")[-1])
+| where DeviceName =~ MyDevice
+| extend ActionType = "Query"
+| extend Query = split(RawData, "Query")[1]
+| project TimeGenerated, DeviceName, ActionType, Query, RawData
+| order by TimeGenerated desc
