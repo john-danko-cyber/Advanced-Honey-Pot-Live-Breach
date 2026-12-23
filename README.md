@@ -124,6 +124,10 @@ This is MySQL Workbench on the VM. I ran a query on the `recover_your_data` tabl
 
 ![Ransom note in MySQL Workbench](screenshots/phase6-23-workbench-ransom-note.png)
 
+This diagram shows the path the intruder took into the MySQL database on CORP-FH07-HG756. It starts when the server was opened to the internet, follows the successful root login from 45.153.34.81, and ends when the databases were deleted, the ransom note was left, and MySQL was shut down.
+
+![Intruder travel path](screenshots/phase6-24-intruder-travel-path.png)
+
 
 ### Queries
 
