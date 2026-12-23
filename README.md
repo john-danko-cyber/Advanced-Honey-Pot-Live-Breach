@@ -136,6 +136,49 @@ This is the Defender device page for corp-fh07-hg756, with the Action center ope
 ![VM isolated and post-breach package](screenshots/phase8-25-vm-isolated-and-post-breach-package.png)
 
 
+### Phase 9: Eradication and recovery
+
+This is the Defender device page for corp-fh07-hg756, with the release from isolation dialog open. The device is still marked Isolated. The last action is still the isolation from December 23, 2026 at 3:53:00 PM. This screenshot is the step before the release was confirmed.
+
+![Release from isolation dialog](screenshots/phase9-26-release-from-isolation-dialog.png)
+
+This is the Network settings page for CORP-FH07-HG756 in Azure. The inbound rules are only the default ones, and the last of them denies all other inbound traffic. The DANGER-Allow-All-Inbound rule that opened the VM to the internet is gone.
+
+![NSG default inbound rules](screenshots/phase9-27-nsg-default-inbound-rules.png)
+
+This is Computer Management on the VM, open to the local users. The administrator account is still in the list, and a prompt asks if I want to delete it. Later screenshots of this list no longer show administrator.
+
+![Delete administrator prompt](screenshots/phase9-28-delete-administrator-prompt.png)
+
+This is the Guest account properties, on the Member Of tab. Guest is a member of the Guests group. The administrator account is no longer in the user list.
+
+![Guest member of Guests](screenshots/phase9-29-guest-member-of-guests.png)
+
+This is the General tab of the Guest account properties. Account is disabled is checked, so the guest account is left disabled.
+
+![Guest account disabled](screenshots/phase9-30-guest-account-disabled.png)
+
+This is the Set Password dialog for Jamacdor. I set a new password for this local account. The password itself is hidden.
+
+![Set password for Jamacdor](screenshots/phase9-31-set-password-jamacdor.png)
+
+This is the MySQL settings file, my.ini, on the VM. The line bind-address = 0.0.0.0 is highlighted. That setting lets MySQL listen on all network addresses.
+
+![MySQL bind address](screenshots/phase9-32-mysql-bind-address.png)
+
+This is MySQL Workbench on the VM. I ran a query on the credentials table in the lnp_corp database, and it returned 316 rows of sample records. The output also shows the ransom database recover_your_data was dropped. This is the sample data after it was restored.
+
+![Restored credentials](screenshots/phase9-33-restored-credentials.png)
+
+This is Windows Defender Firewall on the VM. The Domain, Private, and Public profiles all say the firewall is on.
+
+![Windows firewall on](screenshots/phase9-34-windows-firewall-on.png)
+
+This is the scan options page in Windows Security. Full scan is selected. The last scan listed is a quick scan from December 23, 2026 at 12:55 PM, which found 0 threats.
+
+![Full scan selected](screenshots/phase9-35-full-scan-selected.png)
+
+
 ### Queries
 
 The queries I use to check for logins and activity after exposure are in the [queries](queries/) folder:
