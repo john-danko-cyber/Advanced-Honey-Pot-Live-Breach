@@ -129,6 +129,13 @@ This diagram shows the path the intruder took into the MySQL database on CORP-FH
 ![Intruder travel path](screenshots/phase6-24-intruder-travel-path.png)
 
 
+### Phase 8: Contain the breach
+
+This is the Defender device page for corp-fh07-hg756, with the Action center open on the right. The device is marked Isolated. The Action center shows the isolation was applied, submitted as "Post-Breach Isolation - JD" on December 23, 2026 at 3:53:00 PM. It also shows a post-breach investigation package, submitted as "Post-Breach Collection - JD" at 3:20:00 PM, and that package is available. This is the second snapshot of the VM, taken after the breach so I can compare it with the one from before the VM was exposed.
+
+![VM isolated and post-breach package](screenshots/phase8-25-vm-isolated-and-post-breach-package.png)
+
+
 ### Queries
 
 The queries I use to check for logins and activity after exposure are in the [queries](queries/) folder:
