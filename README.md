@@ -2,7 +2,7 @@
 
 This is my Cyber Range SecOps 6 Cyber Defense Final Project. I set up a Windows computer in Azure with a MySQL database, put monitoring in place, and then opened it to the internet on purpose. The goal is to watch real attackers try to break in and then investigate what they did.
 
-Status: in progress. Setup is done and the computer is exposed. As of the afternoon of December 22, 2026, nobody has broken in yet.
+Status: in progress. Setup is done and the computer is exposed. On the evening of December 22, 2026, an attacker logged into MySQL and left a ransom note.
 
 ## Summary
 
@@ -12,13 +12,13 @@ Next, I connected the VM to Microsoft Defender and sent the MySQL logs to a shar
 
 After that, I made the VM easy to attack, which is the point of a honeypot. I turned on weak Windows accounts, allowed remote root logins to MySQL, turned off the Windows firewall, and allowed all inbound traffic. I took a snapshot of the VM first so I can compare it later. The VM went live on the internet at about 7:42 PM ET on December 21, 2026.
 
-So far, attackers have found it, but none have gotten in:
+Attackers found it, and on the evening of December 22, 2026, one of them got into MySQL:
 
 - On the VM, one address (`194.180.49.141`) tried to log in as administrator 3 times between 1:28 AM and 1:35 AM ET on December 22. All 3 tries failed.
-- On MySQL, outside addresses tried to log in as root. Every one of those logins was denied.
-- No MySQL queries were run from outside after the VM went live.
+- Earlier on December 22, outside addresses tried to log in to MySQL as root, and those logins were denied.
+- Later that evening, an attacker logged into MySQL, read the sample databases, deleted them, and left a ransom note in a database called `recover_your_data`.
 
-The alert rules only fire on a successful login, so no incident has been created yet. I'm keeping the VM online and checking it until someone gets in. The investigation, containment, and final report will come after that.
+The investigation, containment, and final report will come after this.
 
 ## My Role
 
@@ -112,13 +112,17 @@ This is a check of the MySQL logs in Advanced hunting. The results show 75 entri
 
 ![MySQL check](screenshots/phase6-17-mysql-log-check-dec22.png)
 
-This query looks for MySQL queries on CORP-FH07-HG756 after the VM went live at 7:42 PM ET on December 21. The result says "No results found in the specified time frame," and the count is 0. So no MySQL queries were run after the VM was exposed.
+This query looks for MySQL queries on CORP-FH07-HG756 after the VM went live at 7:42 PM ET on December 21. When I ran it in the afternoon of December 22, the result said "No results found in the specified time frame," and the count was 0. At that point, no MySQL queries had been run after the VM was exposed.
 
 ![No MySQL queries](screenshots/phase6-18-no-mysql-queries-after-exposure.png)
 
 This query lists all MySQL log entries for CORP-FH07-HG756 after the VM went live, and it returned 26 items. The newest entries, from 2:20 PM on December 22, are MySQL starting back up. They are startup messages, not queries run by an attacker.
 
 ![MySQL restart](screenshots/phase6-19-mysql-restart-entries-dec22.png)
+
+This is MySQL Workbench on the VM. I ran a query on the `recover_your_data` table, and it returned 2 rows. The result is the ransom note. It says the data was backed up, asks for 0.0176 bitcoin, and says to email `ak+2wnvl@onionmail.org` after payment. The DATAID is 2WNVL. On the left, the only databases listed are `recover_your_data` and `sys`.
+
+![Ransom note in MySQL Workbench](screenshots/phase6-23-workbench-ransom-note.png)
 
 
 ### Queries
