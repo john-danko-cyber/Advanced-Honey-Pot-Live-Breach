@@ -186,3 +186,7 @@ The queries I use to check for logins and activity after exposure are in the [qu
 - [mysql-logins-after-exposure.kql](queries/mysql-logins-after-exposure.kql)
 - [mysql-queries-after-exposure.kql](queries/mysql-queries-after-exposure.kql)
 - [vm-logons-after-exposure.kql](queries/vm-logons-after-exposure.kql)
+
+### Incident Report
+
+[Incident Report: MySQL Ransomware on corp-fh07-hg756](reports/MySQL-Ransomware-Incident-Report.pdf)
