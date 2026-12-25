@@ -179,6 +179,12 @@ This is the scan options page in Windows Security. Full scan is selected. The la
 ![Full scan selected](screenshots/phase9-35-full-scan-selected.png)
 
 
+### Phase 10: Reporting
+
+This is a Sentinel workbook map showing where outside login attempts against corp-fh07-hg756 came from. It includes attempts against the Windows VM and against MySQL. Each dot is a location. Larger dots mean more login attempts. The colors use a cold to hot scale for the same count. Blue means fewer attempts, green means a middle amount, and red means the most. The large red dot over Bulgaria is the highest count, 100 Windows logon attempts from 194.180.49.141. The ransom came from 45.153.34.81 in Amsterdam, in the cluster over the Netherlands.
+
+![Attack source map](screenshots/phase10-attack-source-map.png)
+
 ### Queries
 
 The queries I use to check for logins and activity after exposure are in the [queries](queries/) folder:
