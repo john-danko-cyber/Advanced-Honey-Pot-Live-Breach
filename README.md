@@ -190,3 +190,7 @@ The queries I use to check for logins and activity after exposure are in the [qu
 ### Incident Report
 
 [Incident Report: MySQL Ransomware on corp-fh07-hg756](reports/MySQL-Ransomware-Incident-Report.pdf)
+
+### DFIR Comparison Report
+
+[DFIR Comparison Report: CORP-FH07-HG756 MDE Investigation Packages](reports/DFIR-Comparison-Report-CORP-FH07-HG756.md)
