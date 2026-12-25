@@ -2,7 +2,7 @@
 
 This is my Cyber Range SecOps 6 Cyber Defense Final Project. I set up a Windows computer in Azure with a MySQL database, put monitoring in place, and then opened it to the internet on purpose. The goal is to watch real attackers try to break in and then investigate what they did.
 
-Status: in progress. Setup is done and the computer is exposed. On the evening of December 22, 2026, an attacker logged into MySQL and left a ransom note.
+Status: complete. On the evening of December 22, 2026, an attacker logged into MySQL and left a ransom note. The VM was then isolated, hardened, and the sample data was restored.
 
 ## Summary
 
@@ -18,11 +18,11 @@ Attackers found it, and on the evening of December 22, 2026, one of them got int
 - Earlier on December 22, outside addresses tried to log in to MySQL as root, and those logins were denied.
 - Later that evening, an attacker logged into MySQL, read the sample databases, deleted them, and left a ransom note in a database called `recover_your_data`.
 
-The investigation, containment, and final report will come after this.
+The investigation, containment, eradication and recovery, and the reports are in the sections below.
 
 ## My Role
 
-I did this project myself, following the Cyber Range project steps. I set up the VM, installed and loaded MySQL, connected the logs, and wrote the two alert rules. I weakened the system, exposed it, and recorded the time it went live. Since then I've been checking the login records for both the VM and MySQL to see if anyone got in.
+I did this project myself, following the Cyber Range project steps. I set up the VM, installed and loaded MySQL, connected the logs, and wrote the two alert rules. I weakened the system, exposed it, and recorded the time it went live. I then checked the login records for both the VM and MySQL, investigated the breach, isolated the VM, and hardened it.
 
 ## Evidence
 
@@ -86,7 +86,7 @@ This is the alert rules list again, after I added the MySQL rule. Cyber-Defense-
 
 ### Phase 5: Weaken and expose the VM
 
-This is Computer Management on CORP-FH07-HG756, open to the list of local users. It shows accounts like Administrator, Guest, jamac0n, and liamastin. These are the weak Windows accounts I turned on to make the VM easier to attack.
+This is Computer Management on CORP-FH07-HG756, open to the list of local users. It shows Administrator, Guest, Jamacdor, and WDAGUtilityAccount. I turned on the weak Windows accounts to make the VM easier to attack.
 
 ![Weak accounts](screenshots/phase5-13-weak-windows-accounts.png)
 
@@ -106,7 +106,7 @@ This is the Network settings page for CORP-FH07-HG756 in Azure. The top inbound 
 
 ![NSG allow all inbound](screenshots/phase5-16b-nsg-allow-all-inbound.png)
 
-### Phase 6: Watch for the breach (in progress)
+### Phase 6: Watch for the breach
 
 This is a check of the MySQL logs in Advanced hunting. The results show 75 entries, and the ones on screen are connections and queries from root on the VM itself. I was going through the MySQL logs to see what had been recorded.
 
