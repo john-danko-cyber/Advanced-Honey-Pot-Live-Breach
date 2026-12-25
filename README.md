@@ -49,9 +49,6 @@ I did this project myself, following the Cyber Range project steps. I set up the
 
 ## Evidence
 
-<details>
-<summary>Phases 1 through 5: Build, monitor, and expose the VM</summary>
-
 ### Phase 1 and 2: Build the VM and MySQL
 
 This is the overview page in Azure for my VM, CORP-FH07-HG756. It shows the VM running Windows 11 Pro, along with its public IP address, 20.65.90.149, and its private IP address, 10.3.0.4.
@@ -132,7 +129,6 @@ This is the Network settings page for CORP-FH07-HG756 in Azure. The top inbound 
 
 ![NSG allow all inbound](screenshots/phase5-16b-nsg-allow-all-inbound.png)
 
-</details>
 
 ### Phase 6: Watch for the breach
 
