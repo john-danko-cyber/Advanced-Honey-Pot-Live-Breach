@@ -4,6 +4,29 @@ This is my Cyber Range SecOps 6 Cyber Defense Final Project. I set up a Windows 
 
 Status: complete. On the evening of December 22, 2026, an attacker logged into MySQL and left a ransom note. The VM was then isolated, hardened, and the sample data was restored.
 
+Reports and map:
+
+- [Incident Report: MySQL Ransomware on corp-fh07-hg756](reports/MySQL-Ransomware-Incident-Report.pdf)
+- [DFIR Comparison Report: CORP-FH07-HG756 MDE Investigation Packages](reports/DFIR-Comparison-Report-CORP-FH07-HG756.md)
+- [Attack source map](#phase-10-reporting)
+
+## Contents
+
+- [Summary](#summary)
+- [My Role](#my-role)
+- [Evidence](#evidence)
+- [Phase 1 and 2: Build the VM and MySQL](#phase-1-and-2-build-the-vm-and-mysql)
+- [Phase 3: Send the MySQL logs to the workspace](#phase-3-send-the-mysql-logs-to-the-workspace)
+- [Phase 4: Set up the alerts](#phase-4-set-up-the-alerts)
+- [Phase 5: Weaken and expose the VM](#phase-5-weaken-and-expose-the-vm)
+- [Phase 6: Watch for the breach](#phase-6-watch-for-the-breach)
+- [Phase 8: Contain the breach](#phase-8-contain-the-breach)
+- [Phase 9: Eradication and recovery](#phase-9-eradication-and-recovery)
+- [Phase 10: Reporting](#phase-10-reporting)
+- [Queries](#queries)
+- [Incident Report](#incident-report)
+- [DFIR Comparison Report](#dfir-comparison-report)
+
 ## Summary
 
 I built a Windows virtual machine (VM) called `CORP-FH07-HG756`. I installed MySQL on it and loaded a sample company database.
@@ -25,6 +48,9 @@ The investigation, containment, eradication and recovery, and the reports are in
 I did this project myself, following the Cyber Range project steps. I set up the VM, installed and loaded MySQL, connected the logs, and wrote the two alert rules. I weakened the system, exposed it, and recorded the time it went live. I then checked the login records for both the VM and MySQL, investigated the breach, isolated the VM, and hardened it.
 
 ## Evidence
+
+<details>
+<summary>Phases 1 through 5: Build, monitor, and expose the VM</summary>
 
 ### Phase 1 and 2: Build the VM and MySQL
 
@@ -105,6 +131,8 @@ This is Windows Defender Firewall on CORP-FH07-HG756. The Domain, Private, and P
 This is the Network settings page for CORP-FH07-HG756 in Azure. The top inbound rule is called DANGER-Allow-All-Inbound, and it allows any traffic from any source. This rule is what opened the VM to the internet.
 
 ![NSG allow all inbound](screenshots/phase5-16b-nsg-allow-all-inbound.png)
+
+</details>
 
 ### Phase 6: Watch for the breach
 
